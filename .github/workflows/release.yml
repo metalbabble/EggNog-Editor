@@ -39,7 +39,8 @@ jobs:
       matrix:
         include:
           - { os: macos-latest, target: mac, file: '*.dmg' }
-          - { os: windows-latest, target: win, file: '*.exe' }
+          # NSIS 1.2.1 (set in package.json) runs through a .cmd file on Windows, which breaks quoted arguments.
+          - { os: windows-latest, target: win, file: '*.exe', args: '-- -c.toolsets.nsis=0.0.0' }
           - { os: ubuntu-latest, target: linux, file: '*.AppImage' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -50,7 +51,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run dist:${{ matrix.target }}
+      - run: npm run dist:${{ matrix.target }} ${{ matrix.args }}
       - name: Upload to the draft release
         shell: bash
         run: gh release upload "${{ needs.draft.outputs.tag }}" release/${{ matrix.file }} --clobber
