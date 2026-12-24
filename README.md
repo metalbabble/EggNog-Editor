@@ -4,7 +4,7 @@ A festive little text editor for developers on the nice list. Electron + CodeMir
 
 ![EggNog Editor with Santa's sleigh flying over some JavaScript](docs/screenshot.png)
 
-> **Tested on Mac only so far.** The Windows and Linux versions build, but nobody has tried them yet.
+> **Tested on Mac and Linux (the AppImage, on Fedora).** The Windows version builds, but nobody has tried it yet.
 
 ## Giving it as a gift
 
