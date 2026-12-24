@@ -44,6 +44,9 @@ To preview the gift, choose **Holiday > Unwrap the Gift Again**.
     npm test      # unit tests, plus tests that drive the real app
     npm run icon  # redraw build/icon.png from icon.svg (needs librsvg)
 
+Every push to `main` builds all three apps and publishes them on the
+[Releases page](https://github.com/metalbabble/EggNog-Editor/releases). See `.github/workflows/release.yml`.
+
 Santa's rules live in `src/renderer/rules.js`. Adding one is a line or two.
 
 ## License

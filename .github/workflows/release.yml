@@ -1,0 +1,62 @@
+# Every push to main builds the Mac, Windows and Linux apps and publishes them as a GitHub release.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One release at a time, so "latest" is always the newest. If several pushes queue up, only the last is built.
+concurrency:
+  group: release
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  # The builds upload straight to a draft, which stays hidden until all three have succeeded.
+  draft:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.create.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: create
+        run: |
+          tag="v$(jq -r .version package.json)-build.${{ github.run_number }}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh release view "$tag" > /dev/null 2>&1 ||
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "EggNog Editor $tag" --generate-notes
+
+  build:
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, target: mac, file: '*.dmg' }
+          - { os: windows-latest, target: win, file: '*.exe' }
+          - { os: ubuntu-latest, target: linux, file: '*.AppImage' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:${{ matrix.target }}
+      - name: Upload to the draft release
+        shell: bash
+        run: gh release upload "${{ needs.draft.outputs.tag }}" release/${{ matrix.file }} --clobber
+
+  publish:
+    needs: [draft, build]
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit "${{ needs.draft.outputs.tag }}" --draft=false --latest
