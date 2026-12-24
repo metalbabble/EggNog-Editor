@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#2c7a5c"/><stop offset="1" stop-color="#0f3a30"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f6e3b6"/></linearGradient>
+    <linearGradient id="roll" x2="0" y2="1"><stop stop-color="#f3dca6"/><stop offset=".5" stop-color="#fff6df"/><stop offset="1" stop-color="#d3b06a"/></linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <g clip-path="url(#tile)" fill="#fff" opacity=".85">
+    <circle cx="176" cy="300" r="12"/><circle cx="200" cy="520" r="9"/><circle cx="160" cy="700" r="13"/><circle cx="858" cy="240" r="13"/><circle cx="800" cy="170" r="8"/><circle cx="872" cy="470" r="10"/><circle cx="300" cy="150" r="9"/>
+    <path d="M100 850q200-60 420-20t410-30v130H100z" opacity=".95"/>
+  </g>
+  <rect x="262" y="236" width="440" height="570" fill="#000" opacity=".2" transform="translate(12 16)"/>
+  <rect x="262" y="226" width="440" height="570" fill="url(#paper)"/>
+  <rect x="226" y="184" width="512" height="74" rx="37" fill="url(#roll)" stroke="#c09a54" stroke-width="5"/>
+  <rect x="226" y="762" width="512" height="74" rx="37" fill="url(#roll)" stroke="#c09a54" stroke-width="5"/>
+  <g fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#2a7d56"><path d="M306 336l24 26 44-54M306 580l24 26 44-54"/></g>
+    <g stroke="#c9323f"><path d="M312 434l50 50M362 434l-50 50M312 678l50 50M362 678l-50 50"/></g>
+    <g stroke="#a67c4e" stroke-width="22"><path d="M424 338h216M424 460h150M424 582h190M424 704h120"/></g>
+  </g>
+  <g transform="translate(676 606) rotate(30) scale(.96)">
+    <path d="M0 190V-300a78 78 0 0 0 -156 0v26" transform="translate(12 14)" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="88" stroke-linecap="round"/>
+    <path d="M0 170V-300a78 78 0 0 0 -156 0v26" fill="none" stroke="#fff" stroke-width="88" stroke-linecap="round"/>
+    <path d="M0 170V-300a78 78 0 0 0 -156 0v40" fill="none" stroke="#d8323f" stroke-width="88" stroke-dasharray="42 42"/>
+    <rect x="-46" y="164" width="92" height="36" fill="#f0c667"/>
+    <path d="M-44 200h88L0 312z" fill="#f0cf9c"/><path d="M-17 269h34L0 312z" fill="#33251c"/>
+  </g>
+</svg>

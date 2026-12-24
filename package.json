@@ -1,0 +1,135 @@
+{
+  "name": "eggnog-editor",
+  "productName": "EggNog Editor",
+  "version": "1.0.0",
+  "description": "A festive little text editor for developers on the nice list.",
+  "author": "Santa's Workshop",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "icon": "rsvg-convert -w 1024 -h 1024 build/icon.svg -o build/icon.png",
+    "test": "npm run build && node --test --test-timeout=55000 test/*.test.js",
+    "dist": "npm run build && electron-builder --publish never",
+    "dist:mac": "npm run dist -- --mac",
+    "dist:win": "npm run dist -- --win",
+    "dist:linux": "npm run dist -- --linux",
+    "pretest": "node -e \"require('electron')\""
+  },
+  "build": {
+    "appId": "com.eggnog.editor",
+    "productName": "EggNog Editor",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/main/**",
+      "out/**",
+      "gift.json",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "txt",
+          "md",
+          "json",
+          "xml",
+          "html",
+          "htm",
+          "css",
+          "js",
+          "ts",
+          "sql",
+          "yml",
+          "yaml",
+          "py",
+          "sh",
+          "log"
+        ],
+        "name": "Text document",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "EggNog-Editor-${version}-mac.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "EggNog-Editor-${version}-windows-setup.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Development",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "EggNog-Editor-${version}-linux.${ext}"
+    },
+    "toolsets": {
+      "appimage": "1.0.3",
+      "nsis": "1.2.1"
+    },
+    "extraResources": [
+      {
+        "from": "out/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/mountains-of-christmas": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  },
+  "overrides": {
+    "tar": "^8.2.0",
+    "minimatch@^9.0.0": "^11.0.22",
+    "minimatch@^10.0.0": "^11.0.22",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    }
+  }
+}

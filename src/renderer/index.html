@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>EggNog Editor</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="lights" aria-hidden="true"></div>
+  <header id="tabbar">
+    <div id="tabs" role="tablist" aria-label="Open files"></div>
+    <button id="new-tab" type="button" title="New file" aria-label="New file">+</button>
+  </header>
+  <main>
+    <section id="stage">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <div id="editors"></div>
+      <div id="welcome" hidden></div>
+    </section>
+    <aside id="list" aria-label="Santa's list"></aside>
+  </main>
+  <footer id="status">
+    <button id="mug" type="button"></button>
+    <button id="st-pos" type="button" title="Go to line"></button>
+    <span id="st-message" role="status"></span>
+    <span class="grow"></span>
+    <span id="st-countdown"></span>
+    <span id="st-indent"></span>
+    <button id="st-eol" type="button" title="Switch line endings"></button>
+    <span id="st-encoding"></span>
+    <button id="st-lang" type="button" title="Choose language"></button>
+    <button id="st-verdict" type="button" title="Show or hide Santa's list"></button>
+  </footer>
+  <div id="sky" aria-hidden="true"></div>
+  <dialog id="picker" aria-label="Choose language">
+    <input id="picker-input" placeholder="Choose a language" spellcheck="false" aria-label="Filter languages">
+    <ul id="picker-options"></ul>
+  </dialog>
+  <dialog id="gift" aria-label="A gift for you"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

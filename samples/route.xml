@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<route start="North Pole">
+  <!-- Fly west to gain time -->
+  <stop order="1" country="NZ">Auckland</stop>
+</route>
