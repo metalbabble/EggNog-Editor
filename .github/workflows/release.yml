@@ -51,7 +51,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run dist:${{ matrix.target }} ${{ matrix.args }}
+      - name: Build the app
+        shell: bash # PowerShell would split the arguments at the dots
+        run: npm run dist:${{ matrix.target }} ${{ matrix.args }}
       - name: Upload to the draft release
         shell: bash
         run: gh release upload "${{ needs.draft.outputs.tag }}" release/${{ matrix.file }} --clobber
